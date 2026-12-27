@@ -1,7 +1,5 @@
 import { SITE } from './site.data';
 
-const SITE_URL = 'https://canotolastikci.com';
-
 const DAY_MAP: Record<string, string[]> = {
   Pazartesi: ['Monday'],
   Salı: ['Tuesday'],
@@ -53,14 +51,27 @@ function buildOpeningHours() {
     .filter((x): x is NonNullable<typeof x> => x !== null);
 }
 
+/** WebSite JSON-LD — Google'daki site adı buradan gelir */
+export function buildWebSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: 'canotolastikci.com',
+    url: `${SITE.origin}/`,
+  };
+}
+
 /** AutomotiveBusiness JSON-LD — yalnızca site.data.ts'teki doğrulanmış gerçek bilgilerden üretilir */
 export function buildLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'AutomotiveBusiness',
-    '@id': `${SITE_URL}/#business`,
+    '@id': `${SITE.origin}/#business`,
     name: SITE.name,
-    image: `${SITE_URL}/hero-photo.webp`,
+    description: SITE.seo.description,
+    logo: `${SITE.origin}/icon-512.png`,
+    image: SITE.origin + SITE.seo.image,
     telephone: SITE.phoneDisplay,
     address: {
       '@type': 'PostalAddress',
@@ -73,8 +84,9 @@ export function buildLocalBusinessSchema() {
       '@type': 'City',
       name: 'Çanakkale',
     },
-    url: SITE_URL,
-    sameAs: SITE.social.map((s) => s.href),
+    url: `${SITE.origin}/`,
+    hasMap: SITE.mapsHref,
+    sameAs: SITE.social.map((s) => s.href).filter((href) => href !== SITE.mapsHref),
     openingHoursSpecification: buildOpeningHours(),
   };
 }

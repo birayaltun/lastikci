@@ -1,39 +1,99 @@
-# Can Oto Lastik Çanakkale — Angular SPA Apache yapılandırması
+Options -MultiViews -Indexes
 
-# HTTPS zorunlu yönlendirme
+# Prerender: her sayfa kendi klasorunde (iletisim/index.html). Canonical'lar
+# sondaki "/" olmadan yazili; Apache'nin klasorlere otomatik "/" ekleyip
+# yonlendirmesi kapatilir, klasor sayfasi asagida rewrite ile sunulur.
+DirectorySlash Off
+DirectoryIndex index.html
+
+# HTTP/3 (QUIC) reklamini kapat: UDP'nin filtrelendigi aglarda sayfa
+# kilitlenebiliyor (Vane Ajans sitesinde, ayni barindirmada olculdu).
+# TCP (HTTP/2) her yerde calisiyor.
+<IfModule mod_headers.c>
+  Header always unset Alt-Svc
+  Header always set Alt-Svc "clear"
+</IfModule>
+
+# Onbellek: Angular'in hash'li dosyalari (main-XXXXXXXX.js vb.) icerik degisince
+# ad degistirir, bu yuzden 1 yil degismez sayilabilir. HTML ise her istekte
+# yeniden dogrulanir; yeni deploy aninda gorunur.
+<IfModule mod_headers.c>
+  <FilesMatch "^(main|chunk|polyfills|styles)-[A-Z0-9]{8}\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Fontlar 1 yil: icerigi degisen font yeni adla eklenir (or. *.subset.woff2).
+  <FilesMatch "\.(woff2?|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Gorseller 30 gun: adlari hash'li degil. Bir gorseli ayni adla degistirmek
+  # yerine yeni adla eklemek (or. -v2), eski kopyanin onbellekte kalmasini onler.
+  <FilesMatch "\.(webp|avif|png|jpe?g|svg|ico|mp4|webmanifest)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json application/manifest+json image/svg+xml
+</IfModule>
+
+# Bilinmeyen adresler 404 koduyla doner; icerik prerender edilmis 404 sayfasi
+# (noindex, canonical'siz). Tarayicida Angular ayni 404 bilesenini devralir.
+ErrorDocument 404 /page-404/index.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  RewriteBase /
 
-  RewriteCond %{HTTPS} off
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # --- Tek adres (301) -------------------------------------------------
 
-  # www olmayan adrese yönlendirme (istenirse www lehine değiştirilebilir)
-  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+  # Eski adresler (src/app/app.routes.ts'teki redirectTo rotalari).
+  # www kuralindan once: www ile gelen eski adres de tek adimda yonlensin.
+  RewriteRule ^anasayfa/?$ https://canotolastikci.com/ [R=301,L]
+  # "yolyardim" (noktasiz i ile yazilan eski adres, UTF-8 baytlari)
+  RewriteRule ^yolyard\xc4\xb1m/?$ https://canotolastikci.com/yol-yardim [R=301,L]
+  RewriteRule ^wheels/categories/(.+?)/?$ https://canotolastikci.com/lastikler/$1 [R=301,L]
 
-  # Gerçek dosya/klasörler doğrudan sunulsun
-  RewriteCond %{REQUEST_FILENAME} -f [OR]
-  RewriteCond %{REQUEST_FILENAME} -d
+  # www -> www'suz (http -> https yonlendirmesini Hostinger kendisi yapiyor;
+  # hosting degisirse buraya ayrica eklenmeli)
+  RewriteCond %{HTTP_HOST} ^www\.canotolastikci\.com$ [NC]
+  RewriteRule ^(.*)$ https://canotolastikci.com/$1 [R=301,L]
+
+  # ".../index.html" ile istenen sayfalar kendi adresine. THE_REQUEST kosulu
+  # sart: asagidaki kurallar istekleri ice index.html'e yazar; kosul olmazsa
+  # sonsuz dongu olur.
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+  RewriteRule ^index\.html$ https://canotolastikci.com/ [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/(.+)/index\.html[\s?]
+  RewriteRule ^ https://canotolastikci.com/%1 [R=301,L]
+
+  # Sondaki "/" kaldirilir (canonical'lar "/"suz). Ana sayfa "/" eslesmez.
+  RewriteRule ^(.+)/$ https://canotolastikci.com/$1 [R=301,L]
+
+  # --- Sunum -----------------------------------------------------------
+
+  # Build'in bos iskelet dosyasi disariya sunulmaz.
+  RewriteRule ^index\.csr\.html$ - [R=404,L]
+
+  # Var olan dosyalar (gorsel, js, css, sitemap...) dogrudan sunulur.
+  RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  # Diğer tüm route'lar Angular'ın index.html'ine düşsün (client-side routing)
-  RewriteRule ^ index.html [L]
-</IfModule>
+  # Ana sayfa.
+  RewriteRule ^$ index.html [L]
 
-# Sıkıştırma
-<IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
-</IfModule>
+  # Prerender edilmis sayfa: /iletisim -> iletisim/index.html. Build her rota
+  # icin klasor urettigi icin yeni sayfalar burada ayrica tanimlanmaz.
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+)$ $1/index.html [L]
 
-# Tarayıcı önbellekleme
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 month"
-  ExpiresByType image/png "access plus 1 month"
-  ExpiresByType image/webp "access plus 1 month"
-  ExpiresByType image/x-icon "access plus 1 year"
-  ExpiresByType video/mp4 "access plus 1 month"
-  ExpiresByType text/html "access plus 0 seconds"
+  # Geri kalan her sey gercek 404 (ErrorDocument -> /page-404/index.html).
+  RewriteRule ^ - [R=404,L]
 </IfModule>

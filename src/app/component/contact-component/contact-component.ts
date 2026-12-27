@@ -1,8 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SITE } from '../../shared/site.data';
 import { RevealDirective } from '../../shared/reveal.directive';
-import { SeoService } from '../../shared/seo.service';
 
 @Component({
   selector: 'app-contact-component',
@@ -11,20 +10,10 @@ import { SeoService } from '../../shared/seo.service';
   templateUrl: './contact-component.html',
   styleUrl: './contact-component.css',
 })
-export class ContactComponent implements OnInit {
+export class ContactComponent {
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly seo = inject(SeoService);
 
   readonly site = SITE;
-
-  ngOnInit(): void {
-    this.seo.set({
-      title: 'İletişim | Can Oto Lastik Çanakkale',
-      description:
-        `Can Oto Lastik adres, telefon ve çalışma saatleri. Barbaros Sanayi Sitesi, Çanakkale. Hemen arayın: ${SITE.phoneDisplay}`,
-      path: '/iletisim',
-    });
-  }
 
   readonly googleMapUrl: SafeResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3049.9921777511167!2d26.407791575944692' +

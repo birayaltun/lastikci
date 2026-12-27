@@ -1,13 +1,11 @@
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild, afterNextRender } from '@angular/core';
 import { SITE } from '../../shared/site.data';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { CtaComponent } from '../cta-component/cta-component';
 import { FaqComponent } from '../faq-component/faq-component';
 import { SeoService } from '../../shared/seo.service';
-import { buildLocalBusinessSchema } from '../../shared/local-business.schema';
 import { buildFaqSchema } from '../../shared/faq.schema';
 
-const LOCAL_BUSINESS_ID = 'schema-local-business';
 const FAQ_ID = 'schema-faq';
 
 @Component({
@@ -17,26 +15,21 @@ const FAQ_ID = 'schema-faq';
   templateUrl: './mainmenu-component.html',
   styleUrls: ['./mainmenu-component.css'],
 })
-export class MainmenuComponent implements OnInit, AfterViewInit, OnDestroy {
+export class MainmenuComponent implements OnInit, OnDestroy {
   @ViewChild('bgVideo') bgVideo?: ElementRef<HTMLVideoElement>;
 
   readonly site = SITE;
 
-  constructor(private readonly seo: SeoService) {}
+  constructor(private readonly seo: SeoService) {
+    // Yalnızca tarayıcıda çalışır; prerender sırasında video oynatılmaz.
+    afterNextRender(() => this.playBgVideo());
+  }
 
   ngOnInit(): void {
-    this.seo.set({
-      title: 'Çanakkale Lastikçi | Can Oto Lastik',
-      description:
-        'Çanakkale merkezde lastik değişimi, lastik tamiri, yağ değişimi ve yol yardım. Barbaros Sanayi Sitesi\'nde hizmet veren Can Oto Lastik\'i hemen arayın.',
-      path: '/anasayfa',
-    });
-    this.seo.setJsonLd(LOCAL_BUSINESS_ID, buildLocalBusinessSchema());
     this.seo.setJsonLd(FAQ_ID, buildFaqSchema(SITE.faq));
   }
 
   ngOnDestroy(): void {
-    this.seo.removeJsonLd(LOCAL_BUSINESS_ID);
     this.seo.removeJsonLd(FAQ_ID);
   }
 
@@ -87,7 +80,7 @@ export class MainmenuComponent implements OnInit, AfterViewInit, OnDestroy {
     },
   ];
 
-  ngAfterViewInit(): void {
+  private playBgVideo(): void {
     const vid = this.bgVideo?.nativeElement;
     if (!vid) return;
 

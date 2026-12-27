@@ -1,9 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { SITE } from '../../shared/site.data';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { ServiceCardComponent } from '../service-card-component/service-card-component';
 import { CtaComponent } from '../cta-component/cta-component';
-import { SeoService } from '../../shared/seo.service';
 
 @Component({
   selector: 'app-roadassistance-component',
@@ -12,20 +11,8 @@ import { SeoService } from '../../shared/seo.service';
   templateUrl: './roadassistance-component.html',
   styleUrl: './roadassistance-component.css',
 })
-export class RoadassistanceComponent implements OnInit {
+export class RoadassistanceComponent {
   readonly site = SITE;
-
-  constructor(private readonly seo: SeoService) {}
-
-  ngOnInit(): void {
-    this.seo.set({
-      title: 'Çanakkale Yol Yardım | Can Oto Lastik',
-      description:
-        'Çanakkale içinde lastik arızasında yol yardım. Konumunuzu bildirin, size ulaşalım. Hemen arayın: ' +
-        SITE.phoneDisplay,
-      path: '/yol-yardim',
-    });
-  }
 
   readonly advantages = [
     {

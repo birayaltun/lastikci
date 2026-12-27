@@ -6,15 +6,31 @@
   <title>Can Oto Lastik Çanakkale · Lastik, Bakım ve Yol Yardım</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Çanakkale'de lastik değişimi ve tamiri, yağ değişimi, araç bakım ürünleri ve yol yardım. Can Oto Lastik — Barbaros Sanayi Sitesi. Hemen arayın: +90 542 779 19 65">
   <meta name="theme-color" content="#910a0a">
+  <meta name="author" content="Can Oto Lastik">
+
+  <!-- Yedek etiketler: her sayfanın gerçek değerlerini SeoService yazar (app.routes.ts, data.seo).
+       title / description, shared/site.data.ts içindeki SITE.seo ile aynı tutulmalı.
+       canonical ve og:url bilerek yok: sabit değer her sayfayı ana sayfanın kopyası gibi gösterir.
+       JSON-LD de her sayfaya site.data.ts'ten yazılır (app.ts). -->
+  <meta name="description" content="Çanakkale'de lastik değişimi ve tamiri, yağ değişimi, araç bakım ürünleri ve yol yardım. Can Oto Lastik — Barbaros Sanayi Sitesi. Hemen arayın: +90 542 779 19 65">
+  <meta name="robots" content="index, follow">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Can Oto Lastik Çanakkale">
-  <meta property="og:description"
-    content="Lastik, bakım ve yol yardımda güvenilir adresiniz. Çanakkale.">
+  <meta property="og:site_name" content="Can Oto Lastik">
   <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Can Oto Lastik Çanakkale · Lastik, Bakım ve Yol Yardım">
+  <meta property="og:description" content="Çanakkale'de lastik değişimi ve tamiri, yağ değişimi, araç bakım ürünleri ve yol yardım. Can Oto Lastik — Barbaros Sanayi Sitesi. Hemen arayın: +90 542 779 19 65">
+  <meta property="og:image" content="https://canotolastikci.com/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Can Oto Lastik Çanakkale · Lastik, Bakım ve Yol Yardım">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Can Oto Lastik Çanakkale · Lastik, Bakım ve Yol Yardım">
+  <meta name="twitter:description" content="Çanakkale'de lastik değişimi ve tamiri, yağ değişimi, araç bakım ürünleri ve yol yardım. Can Oto Lastik — Barbaros Sanayi Sitesi. Hemen arayın: +90 542 779 19 65">
+  <meta name="twitter:image" content="https://canotolastikci.com/og-image.jpg">
+  <meta name="twitter:image:alt" content="Can Oto Lastik Çanakkale · Lastik, Bakım ve Yol Yardım">
 
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self'; font-src 'self' https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; connect-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src 'self' data:; frame-src 'self' https://www.google.com https://www.google.com/maps/embed;">
@@ -24,7 +40,10 @@
     href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..800;1,400..700&display=swap"
     rel="stylesheet">
 
-  <link rel="icon" type="image/png" href="favicon-new.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 
 <body>

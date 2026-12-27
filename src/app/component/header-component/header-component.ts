@@ -1,5 +1,5 @@
 import { Component, HostListener, inject } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { IsActiveMatchOptions, NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { SITE } from '../../shared/site.data';
 
@@ -14,6 +14,14 @@ export class HeaderComponent {
   private readonly router = inject(Router);
 
   readonly site = SITE;
+
+  /** "/" her adresin başında geçer: yalnızca ana sayfada (reklam parametreleriyle de) aktif görünsün */
+  readonly homeActiveOptions: IsActiveMatchOptions = {
+    paths: 'exact',
+    queryParams: 'ignored',
+    matrixParams: 'ignored',
+    fragment: 'ignored',
+  };
 
   isMenuOpen = false;
   isScrolled = false;

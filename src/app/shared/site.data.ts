@@ -27,6 +27,22 @@ export const SITE = {
   name: 'Can Oto Lastik',
   city: 'Çanakkale',
 
+  /** Sitenin tek adresi (www'suz, sonda / yok); canonical, og:url ve JSON-LD buradan üretilir */
+  origin: 'https://canotolastikci.com',
+
+  /**
+   * Varsayılan (ana sayfa) SEO bilgisi. Diğer sayfaların başlık ve açıklamaları app.routes.ts'te.
+   * src/index.html'deki yedek title / description ile aynı tutulmalı.
+   */
+  seo: {
+    title: 'Can Oto Lastik Çanakkale · Lastik, Bakım ve Yol Yardım',
+    description:
+      'Çanakkale\'de lastik değişimi ve tamiri, yağ değişimi, araç bakım ürünleri ve yol yardım. Can Oto Lastik — Barbaros Sanayi Sitesi. Hemen arayın: +90 542 779 19 65',
+    image: '/og-image.jpg',
+    imageWidth: 1200,
+    imageHeight: 630,
+  },
+
   phoneDisplay: PHONE_DISPLAY,
   phoneHref: `tel:+${PHONE_DIGITS}`,
   whatsappHref: `https://wa.me/${PHONE_DIGITS}`,

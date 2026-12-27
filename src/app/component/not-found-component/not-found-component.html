@@ -1,0 +1,24 @@
+<section class="not-found section--dark">
+  <div class="container">
+    <span class="section-kicker">Hata 404</span>
+    <h1 class="section-title">Aradığınız sayfa bulunamadı</h1>
+    <p class="section-sub">
+      Adres değişmiş, kaldırılmış ya da yanlış yazılmış olabilir. Ana sayfadan devam edebilir
+      veya bizi doğrudan arayabilirsiniz.
+    </p>
+
+    <div class="not-found__actions">
+      <a class="btn" routerLink="/">Anasayfaya Dön</a>
+      <a class="btn btn--ghost" [href]="site.phoneHref">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+        {{ site.phoneDisplay }}
+      </a>
+    </div>
+
+    <ul class="not-found__links">
+      <li><a routerLink="/lastikler">Lastikler</a></li>
+      <li><a routerLink="/yol-yardim">Yol Yardım</a></li>
+      <li><a routerLink="/iletisim">İletişim</a></li>
+    </ul>
+  </div>
+</section>
