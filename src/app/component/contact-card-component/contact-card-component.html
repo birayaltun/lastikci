@@ -1,0 +1,17 @@
+<aside class="contact-card" [attr.aria-label]="post().service.title + ' için iletişim'">
+  <div class="contact-card__copy">
+    <p class="contact-card__title">{{ post().service.contactTitle }}</p>
+    <p class="contact-card__text">{{ post().service.contactText }}</p>
+  </div>
+  <div class="contact-card__actions">
+    <a class="btn" [href]="site.phoneHref">
+      <i class="fa-solid fa-phone" aria-hidden="true"></i>
+      {{ site.phoneDisplay }}
+    </a>
+    <a class="btn btn--ghost" [href]="whatsappHref()" target="_blank" rel="noopener">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      WhatsApp’tan yazın
+    </a>
+    <a class="contact-card__link" routerLink="/iletisim">Adres ve çalışma saatleri</a>
+  </div>
+</aside>

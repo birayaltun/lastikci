@@ -1,0 +1,273 @@
+:host {
+  display: block;
+}
+
+/* ---------- Hero ---------- */
+.post-hero {
+  padding-block: clamp(36px, 6vw, 72px);
+  background:
+    radial-gradient(120% 130% at 0% 0%, rgba(145, 10, 10, .5) 0%, transparent 55%),
+    var(--surface-dark);
+}
+
+.post-hero__inner {
+  display: grid;
+  gap: 28px;
+}
+
+.post-hero h1 {
+  font-size: clamp(1.55rem, 3.4vw, 2.4rem);
+  line-height: 1.25;
+}
+
+.post-hero img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-bottom: 16px;
+  color: rgba(255, 255, 255, .7);
+  font-size: .88rem;
+}
+
+.post-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, .78);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.post-hero__meta a {
+  color: #ff6b6b;
+  font-weight: 700;
+}
+
+/* ---------- Yerleşim ---------- */
+.post-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-block: clamp(32px, 6vw, 72px);
+}
+
+/* Mobil sıra: giriş, içindekiler, gövde, bölge seçici */
+.post-side { display: contents; }
+.post-body { order: 1; }
+.post-side__picker { order: 2; }
+.post-side__contact { display: none; } /* yalnızca masaüstünde; mobilde yazı içindeki kartlar var */
+
+.post-intro,
+.post-body section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.post-body {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.post-intro > p,
+.post-body p,
+.post-body li {
+  color: #44484e;
+  line-height: 1.75;
+}
+
+.post-intro > p:first-child {
+  color: var(--ink);
+  font-size: 1.12rem;
+  font-weight: 500;
+}
+
+.post-body h2 {
+  font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--header-h) + 16px); /* JS'siz açılışta; yönlendirici için ViewportScroller */
+}
+
+strong { color: var(--ink); }
+
+.inline-link {
+  color: var(--brand-red);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.post-body ul,
+.summary ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+li::marker { color: var(--accent-red); }
+
+/* ---------- Kutular ---------- */
+.summary {
+  padding: 22px 24px;
+  border-left: 5px solid var(--accent-red);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface-muted);
+}
+
+.summary h2,
+.toc h2 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.toc {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.toc ol {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: .92rem;
+  font-weight: 500;
+}
+
+.toc a { text-decoration: none; }
+.toc a:hover { color: var(--accent-red); }
+
+.post-body .note {
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  background: #fdf0f0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------- Adımlar ---------- */
+.steps {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  min-height: 36px;
+  padding-left: 52px;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* ---------- Tablo ---------- */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+
+caption {
+  padding: 12px 16px;
+  font-weight: 700;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ---------- SSS ---------- */
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  padding-block: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faq summary::marker { color: var(--accent-red); }
+.faq p { padding-bottom: 18px; }
+
+/* ---------- Diğer yazılar ---------- */
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .post-hero__inner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto 1fr;
+    gap: 44px 48px;
+  }
+
+  .post-side {
+    display: grid;
+    gap: 24px;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  .post-side__contact { display: block; }
+
+  .post-intro,
+  .post-body {
+    grid-column: 1;
+  }
+}

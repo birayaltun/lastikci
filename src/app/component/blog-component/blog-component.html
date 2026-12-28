@@ -1,0 +1,39 @@
+<section class="blog-hero section--dark">
+  <div class="container">
+    <span class="section-kicker">Çanakkale</span>
+    <h1 class="section-title">Blog</h1>
+    <p class="section-sub">
+      Güzelyalı, Kepez ve Dardanos için lastik, yağ değişimi ve yol yardım rehberleri.
+    </p>
+  </div>
+</section>
+
+<section class="blog-list section--muted">
+  <div class="container blog-layout">
+    <app-area-picker-component class="blog-layout__side" />
+
+    <div class="blog-layout__main">
+      <div class="blog-list__head">
+        <h2>Yazılar</h2>
+        <div class="filters" role="group" aria-label="Bölgeye göre süz">
+          <button type="button" [class.active]="area() === null" [attr.aria-pressed]="area() === null" (click)="area.set(null)">
+            Tümü
+          </button>
+          @for (a of areas; track a.slug) {
+            <button type="button" [class.active]="area() === a.slug" [attr.aria-pressed]="area() === a.slug" (click)="area.set(a.slug)">
+              {{ a.name }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <ul class="posts">
+        @for (post of posts(); track post.slug) {
+          <li><app-blog-card-component [post]="post" /></li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<app-cta-component />

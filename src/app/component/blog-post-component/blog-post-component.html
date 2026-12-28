@@ -1,0 +1,150 @@
+<!-- Metin içi [bağlantı](/adres) ve **kalın**. Tek satır: parçalar arasına boşluk girmesin. -->
+<ng-template #rich let-text>@for (s of text | richText; track $index) {@if (s.href) {<a class="inline-link" [routerLink]="s.href">{{ s.text }}</a>} @else if (s.strong) {<strong>{{ s.text }}</strong>} @else {<ng-container>{{ s.text }}</ng-container>}}</ng-template>
+
+@if (page(); as page) {
+  <article>
+    <header class="post-hero section--dark">
+      <div class="container post-hero__inner">
+        <div>
+          <nav class="crumbs" aria-label="Sayfa yolu">
+            <a routerLink="/">Anasayfa</a> <span aria-hidden="true">/</span> <a routerLink="/blog">Blog</a>
+            <span aria-hidden="true">/</span> <span>{{ page.post.area.name }}</span>
+          </nav>
+          <h1 class="section-title">{{ page.post.title }}</h1>
+          <p class="post-hero__meta">
+            <a [routerLink]="page.post.service.path">{{ page.post.service.title }}</a>
+            <time [attr.datetime]="page.post.publishedAt">{{ formatDate(page.post.publishedAt) }}</time>
+            <span>{{ page.readingMinutes }} dk okuma</span>
+          </p>
+        </div>
+        <img [src]="page.post.image" [alt]="page.post.service.imageAlt" width="960" height="600" fetchpriority="high" />
+      </div>
+    </header>
+
+    <div class="container post-layout">
+      <div class="post-intro">
+        @for (text of page.content.intro; track $index) {
+          <p><ng-container *ngTemplateOutlet="rich; context: { $implicit: text }" /></p>
+        }
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Kısaca</h2>
+          <ul>
+            @for (text of page.content.keyPoints; track $index) {
+              <li><ng-container *ngTemplateOutlet="rich; context: { $implicit: text }" /></li>
+            }
+          </ul>
+        </aside>
+      </div>
+
+      <div class="post-side">
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">İçindekiler</h2>
+          <ol>
+            @for (s of page.content.sections; track s.id) {
+              <li><a [routerLink]="[]" [fragment]="s.id">{{ s.heading }}</a></li>
+            }
+            <li><a [routerLink]="[]" fragment="sss">Sık sorulan sorular</a></li>
+          </ol>
+        </nav>
+        <app-contact-card-component class="post-side__contact" [post]="page.post" />
+        <app-area-picker-component class="post-side__picker" [service]="page.post.service.slug" [currentPost]="page.post.slug" />
+      </div>
+
+      <div class="post-body">
+        @for (s of page.content.sections; track s.id) {
+          <section>
+            <h2 [id]="s.id">{{ s.heading }}</h2>
+            @for (block of s.blocks; track $index) {
+              @switch (block.type) {
+                @case ('p') {
+                  <p><ng-container *ngTemplateOutlet="rich; context: { $implicit: block.text }" /></p>
+                }
+                @case ('note') {
+                  <p class="note"><ng-container *ngTemplateOutlet="rich; context: { $implicit: block.text }" /></p>
+                }
+                @case ('list') {
+                  <ul>
+                    @for (item of block.items; track $index) {
+                      <li><ng-container *ngTemplateOutlet="rich; context: { $implicit: item }" /></li>
+                    }
+                  </ul>
+                }
+                @case ('steps') {
+                  <ol class="steps">
+                    @for (item of block.items; track $index) {
+                      <li>
+                        <strong>{{ item.title }}</strong>
+                        <p><ng-container *ngTemplateOutlet="rich; context: { $implicit: item.text }" /></p>
+                      </li>
+                    }
+                  </ol>
+                }
+                @case ('table') {
+                  <div class="table-scroll" role="region" [attr.aria-label]="block.caption" tabindex="0">
+                    <table>
+                      <caption>{{ block.caption }}</caption>
+                      <thead>
+                        <tr>
+                          @for (cell of block.head; track $index) {
+                            <th scope="col">{{ cell }}</th>
+                          }
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (row of block.rows; track $index) {
+                          <tr>
+                            @for (cell of row; track $index) {
+                              @if ($first) {
+                                <th scope="row">{{ cell }}</th>
+                              } @else {
+                                <td>{{ cell }}</td>
+                              }
+                            }
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              }
+            }
+          </section>
+          <!-- Yazının ortası -->
+          @if ($index + 1 === page.contactAfter) {
+            <app-contact-card-component [post]="page.post" />
+          }
+        }
+
+        <section>
+          <h2 id="sss">Sık sorulan sorular</h2>
+          <div class="faq">
+            @for (item of page.content.faq; track item.q) {
+              <details [open]="$first">
+                <summary>{{ item.q }}</summary>
+                <p><ng-container *ngTemplateOutlet="rich; context: { $implicit: item.a }" /></p>
+              </details>
+            }
+          </div>
+        </section>
+
+        <!-- Yazı sonu -->
+        <app-contact-card-component [post]="page.post" />
+      </div>
+    </div>
+  </article>
+
+  <section class="section section--muted">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">{{ page.post.area.name }} için diğer yazılar</h2>
+      </div>
+      <ul class="related">
+        @for (post of page.related; track post.slug) {
+          <li><app-blog-card-component [post]="post" /></li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <app-cta-component />
+}

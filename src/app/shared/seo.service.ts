@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot } from '@angular/router';
 import type { RouteSeo } from '../app.routes';
+import type { BlogPostPage } from './blog/blog.loader';
 import { SITE } from './site.data';
 import { findTyreBrand } from './tyre.data';
 
@@ -29,7 +30,7 @@ export class SeoService {
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ name: 'robots', content: robots });
 
-    this.meta.updateTag({ property: 'og:type', content: 'website' });
+    this.meta.updateTag({ property: 'og:type', content: seo.blogPost ? 'article' : 'website' });
     this.meta.updateTag({ property: 'og:title', content: title });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:image', content: imageUrl });
@@ -44,6 +45,14 @@ export class SeoService {
     this.meta.updateTag({ name: 'twitter:image', content: imageUrl });
     this.meta.updateTag({ name: 'twitter:image:alt', content: title });
 
+    // Yazının yapısal verisi (BlogPosting, BreadcrumbList, FAQPage); başka sayfaya geçince kaldırılır.
+    const post = snapshot.data['post'] as BlogPostPage | undefined;
+    if (post) {
+      this.setJsonLd('schema-blog-post', post.jsonLd);
+    } else {
+      this.removeJsonLd('schema-blog-post');
+    }
+
     // noindex sayfanın asıl adresi olmaz: 404 bilinmeyen her adreste gösterilir.
     if (robots.includes('noindex')) {
       this.meta.removeTag('property="og:url"');
@@ -57,6 +66,18 @@ export class SeoService {
 
   private resolve(snapshot: ActivatedRouteSnapshot): RouteSeo {
     const seo = (snapshot.data['seo'] as RouteSeo | undefined) ?? {};
+    if (seo.blogPost) {
+      const post = (snapshot.data['post'] as BlogPostPage | undefined)?.post;
+      if (!post) return { robots: 'noindex, follow' };
+      return {
+        blogPost: true,
+        title: post.seoTitle,
+        description: post.seoDescription,
+        image: post.ogImage,
+        imageWidth: 1200,
+        imageHeight: 630,
+      };
+    }
     if (!seo.tyreBrand) return seo;
 
     const brand = findTyreBrand(snapshot.paramMap.get('categoryName'));

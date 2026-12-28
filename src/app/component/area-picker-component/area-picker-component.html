@@ -1,0 +1,36 @@
+<section class="picker" aria-labelledby="picker-title">
+  <h2 class="picker__title" id="picker-title">Hizmetlerimiz</h2>
+  <ul class="picker__services">
+    @for (panel of panels; track panel.service.slug) {
+      <li>
+        <button
+          type="button"
+          [class.active]="panel.service.slug === selected()"
+          [attr.aria-pressed]="panel.service.slug === selected()"
+          (click)="selected.set(panel.service.slug)"
+        >
+          {{ panel.service.title }}
+        </button>
+      </li>
+    }
+  </ul>
+
+  <div class="picker__areas" aria-live="polite">
+    <h3>{{ selectedTitle() }} için bölgenizi seçin</h3>
+    @for (panel of panels; track panel.service.slug) {
+      <ul [hidden]="panel.service.slug !== selected()">
+        @for (link of panel.links; track link.slug) {
+          <li>
+            <a
+              [routerLink]="['/blog', link.slug]"
+              [class.current]="link.slug === currentPost()"
+              [attr.aria-current]="link.slug === currentPost() ? 'page' : null"
+              [attr.aria-label]="link.name + ' ' + panel.service.title"
+              >{{ link.name }}</a
+            >
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

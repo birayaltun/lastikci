@@ -1,0 +1,17 @@
+<article class="post-card card card--hover">
+  <div class="post-card__media">
+    <img [src]="post().image" [alt]="post().service.imageAlt" width="960" height="600" loading="lazy" decoding="async" />
+    <span class="post-card__area">{{ post().area.name }}</span>
+  </div>
+  <div class="post-card__body">
+    <p class="post-card__meta">
+      <span>{{ post().service.title }}</span>
+      <time [attr.datetime]="post().publishedAt">{{ formatDate(post().publishedAt) }}</time>
+    </p>
+    <h3 class="post-card__title">
+      <a [routerLink]="['/blog', post().slug]">{{ post().title }}</a>
+    </h3>
+    <p class="post-card__excerpt">{{ post().excerpt }}</p>
+    <span class="post-card__more" aria-hidden="true">Devamını oku <i class="fa-solid fa-arrow-right"></i></span>
+  </div>
+</article>
