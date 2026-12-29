@@ -87,7 +87,7 @@ export const routes: Routes = [
       seo: {
         title: 'Blog: Lastik ve Bakım Rehberleri | Can Oto Lastik',
         description:
-          'Güzelyalı, Kepez ve Dardanos için lastik değişimi, lastik tamiri, yol yardım, yağ değişimi, sıfır ve ikinci el lastik rehberleri. Can Oto Lastik Blog.',
+          'Çanakkale merkez, Kepez, Güzelyalı ve Dardanos için lastik değişimi, tamiri, yol yardım, yağ değişimi, sıfır ve ikinci el lastik rehberleri.',
       } satisfies RouteSeo,
     },
   },

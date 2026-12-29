@@ -20,6 +20,13 @@ const CONTENT: Record<string, () => Promise<Record<string, BlogContent>>> = {
   guzelyali: () => import('./posts/guzelyali').then((m) => m.GUZELYALI),
   kepez: () => import('./posts/kepez').then((m) => m.KEPEZ),
   dardanos: () => import('./posts/dardanos').then((m) => m.DARDANOS),
+  barbaros: () => import('./posts/barbaros').then((m) => m.BARBAROS),
+  cevatpasa: () => import('./posts/cevatpasa').then((m) => m.CEVATPASA),
+  esenler: () => import('./posts/esenler').then((m) => m.ESENLER),
+  ismetpasa: () => import('./posts/ismetpasa').then((m) => m.ISMETPASA),
+  kemalpasa: () => import('./posts/kemalpasa').then((m) => m.KEMALPASA),
+  fevzipasa: () => import('./posts/fevzipasa').then((m) => m.FEVZIPASA),
+  'namik-kemal': () => import('./posts/namik-kemal').then((m) => m.NAMIK_KEMAL),
 };
 
 export const wordCount = (content: BlogContent): number =>
